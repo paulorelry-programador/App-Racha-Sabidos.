@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERE-RACHA SABIDOS</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#071d33;
+color:#fff;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+z-index:-2;
+animation:zoom 20s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1)}
+to{transform:scale(1.08)}
+}
+
+.bola{
+position:fixed;
+font-size:30px;
+opacity:.15;
+animation:subir 18s linear infinite;
+z-index:-1;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(120vh) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(720deg);
+}
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+padding:20px;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+margin-bottom:20px;
+}
+
+.form{
+display:grid;
+grid-template-columns:100px 1fr 150px 150px auto;
+gap:10px;
+}
+
+input,select{
+padding:12px;
+border:none;
+border-radius:10px;
+}
+
+button{
+border:none;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add{
+background:#00c853;
+color:white;
+}
+
+.sortear{
+background:#0091ea;
+color:white;
+width:100%;
+margin-top:15px;
+font-size:18px;
+}
+
+.limpar{
+background:#d50000;
+color:white;
+width:100%;
+margin-top:10px;
+}
+
+.whatsapp{
+background:#25d366;
+color:white;
+width:100%;
+margin-top:10px;
+}
+
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,.15);
+text-align:center;
+}
+
+.editar{
+background:#ffb300;
+}
+
+.excluir{
+background:#d50000;
+color:white;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.time{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:20px;
+}
+
+.time h2{
+text-align:center;
+margin-bottom:10px;
+}
+
+.time ul{
+list-style:none;
+}
+
+.time li{
+padding:8px;
+background:rgba(255,255,255,.08);
+margin-bottom:5px;
+border-radius:10px;
+}
+
+.total{
+margin-top:10px;
+font-weight:bold;
+text-align:center;
+color:#00ff84;
+}
+
+.reserva{
+margin-top:20px;
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:20px;
+}
+
+@media(max-width:900px){
+
+.form{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bola" style="left:10%">⚽</div>
+<div class="bola" style="left:30%;animation-delay:4s">⚽</div>
+<div class="bola" style="left:50%;animation-delay:8s">⚽</div>
+<div class="bola" style="left:70%;animation-delay:2s">⚽</div>
+<div class="bola" style="left:90%;animation-delay:6s">⚽</div>
+
+<div class="container">
+
+<h1>⚽ CERE-RACHA SABIDOS ⚽</h1>
+
+<h3 style="text-align:center;color:#FFD700;margin-top:10px;margin-bottom:15px;">Sorteador Inteligente de Times de Futsal</h3>
+
+<div class="card">
+
+<div class="form">
+
+<input type="number" id="numero" placeholder="Nº">
+
+<input type="text" id="nome" placeholder="Nome">
+
+<select id="habilidade">
+<option value="1">⭐</option>
+<option value="2">⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="5">⭐⭐⭐⭐⭐</option>
+</select>
+
+<select id="qtTimes">
+<option value="2">2 Times</option>
+<option value="3">3 Times</option>
+<option value="4">4 Times</option>
+<option value="5">5 Times</option>
+</select>
+
+<button class="add" onclick="salvarAtleta()">
+Adicionar
+</button>
+
+</div>
+
+<h3 id="contador">
+0 / 20 atletas
+</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Nº</th>
+<th>Nome</th>
+<th>Habilidade</th>
+<th>Ações</th>
+</tr>
+</thead>
+
+<tbody id="lista"></tbody>
+
+</table>
+
+<button class="sortear" onclick="sortear()">
+🎲 Sortear Times
+</button>
+
+<button class="whatsapp" onclick="compartilharWhatsApp()">
+📲 Compartilhar WhatsApp
+</button>
+
+<button class="limpar" onclick="limparTudo()">
+🗑 Limpar Tudo
+</button>
+
+</div>
+
+<div id="resultado" class="grid"></div>
+
+<div id="reservas"></div>
+
+</div>
+
+<script>
+
+let atletas=
+JSON.parse(localStorage.getItem("atletas"))||[];
+
+let editando=null;
+
+function salvarStorage(){
+localStorage.setItem(
+"atletas",
+JSON.stringify(atletas)
+);
+}
+
+function atualizar(){
+
+const lista=document.getElementById("lista");
+
+lista.innerHTML="";
+
+document.getElementById("contador")
+.innerText=atletas.length+" / 20 atletas";
+
+atletas.forEach((a,i)=>{
+
+lista.innerHTML+=`
+<tr>
+<td>${a.numero}</td>
+<td>${a.nome}</td>
+<td>${"⭐".repeat(a.habilidade)}</td>
+<td>
+
+<button class="editar"
+onclick="editar(${i})">✏️</button>
+
+<button class="excluir"
+onclick="excluir(${i})">❌</button>
+
+</td>
+</tr>
+`;
+
+});
+
+salvarStorage();
+
+}
+
+function salvarAtleta(){
+
+const numero=
+document.getElementById("numero").value;
+
+const nome=
+document.getElementById("nome").value;
+
+const habilidade=
+parseInt(
+document.getElementById("habilidade").value
+);
+
+if(!numero || !nome){
+alert("Preencha os campos");
+return;
+}
+
+if(editando!==null){
+
+atletas[editando]={
+numero,
+nome,
+habilidade
+};
+
+editando=null;
+
+}else{
+
+if(atletas.length>=20){
+alert("Máximo 20 atletas");
+return;
+}
+
+atletas.push({
+numero,
+nome,
+habilidade
+});
+
+}
+
+document.getElementById("numero").value="";
+document.getElementById("nome").value="";
+document.getElementById("habilidade").value=1;
+
+atualizar();
+
+}
+
+function editar(i){
+
+const a=atletas[i];
+
+document.getElementById("numero").value=a.numero;
+document.getElementById("nome").value=a.nome;
+document.getElementById("habilidade").value=a.habilidade;
+
+editando=i;
+
+}
+
+function excluir(i){
+
+if(confirm("Excluir atleta?")){
+
+atletas.splice(i,1);
+
+atualizar();
+
+}
+
+}
+
+function sortear(){
+
+const qtTimes=
+parseInt(
+document.getElementById("qtTimes").value
+);
+
+let jogadores=[...atletas];
+
+jogadores.sort(
+(a,b)=>b.habilidade-a.habilidade
+);
+
+let times=[];
+
+for(let i=0;i<qtTimes;i++){
+
+times.push({
+nome:"SABIDOS FC "+(i+1),
+total:0,
+atletas:[]
+});
+
+}
+
+let reservas=[];
+
+jogadores.forEach(j=>{
+
+let disponiveis=
+times.filter(
+t=>t.atletas.length<4
+);
+
+if(disponiveis.length===0){
+
+reservas.push(j);
+
+return;
+
+}
+
+disponiveis.sort(
+(a,b)=>a.total-b.total
+);
+
+disponiveis[0].atletas.push(j);
+disponiveis[0].total+=j.habilidade;
+
+});
+
+mostrarResultado(times,reservas);
+
+}
+
+function mostrarResultado(times,reservas){
+
+let html="";
+
+times.forEach(t=>{
+
+html+=`
+<div class="time">
+
+<h2>🏆 ${t.nome}</h2>
+
+<ul>
+
+${t.atletas.map(a=>`
+<li>
+#${a.numero}
+${a.nome}
+(${a.habilidade}⭐)
+</li>
+`).join("")}
+
+</ul>
+
+<div class="total">
+Total: ${t.total} ⭐
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("resultado")
+.innerHTML=html;
+
+document.getElementById("reservas")
+.innerHTML=`
+<div class="reserva">
+
+<h2>🪑 Reservas</h2>
+
+${reservas.length===0
+? "Nenhum reserva"
+:
+reservas.map(a=>
+`#${a.numero} ${a.nome} (${a.habilidade}⭐)`
+).join("<br>")
+}
+
+</div>
+`;
+
+}
+
+function compartilharWhatsApp(){
+
+const texto=
+document.getElementById("resultado")
+.innerText;
+
+if(!texto){
+alert("Faça o sorteio primeiro.");
+return;
+}
+
+window.open(
+"https://wa.me/?text="+
+encodeURIComponent(texto)
+);
+
+}
+
+function limparTudo(){
+
+if(confirm("Apagar todos atletas?")){
+
+atletas=[];
+
+localStorage.removeItem("atletas");
+
+document.getElementById("resultado").innerHTML="";
+document.getElementById("reservas").innerHTML="";
+
+atualizar();
+
+}
+
+}
+
+atualizar();
+
+</script>
+
+</body>
+</html>
